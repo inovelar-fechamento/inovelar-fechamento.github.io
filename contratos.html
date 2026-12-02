@@ -66,7 +66,7 @@ input.cod{font-size:28px;letter-spacing:8px;text-align:center}
 <body>
 <div class="wrap" id="app">Carregando…</div>
 <script>
-/* Contratos Inovelar (v2 — 23/11/2026: tipo Cessão de direitos, modelo A5-01). v1 — 21/11/2026. Entrada do corretor para o contrato de compra e venda.
+/* Contratos Inovelar (v3 — 02/12/2026: pergunta "O imóvel está alugado?" no bloco do imóvel; v2 — 23/11/2026: tipo Cessão de direitos, modelo A5-01). v1 — 21/11/2026. Entrada do corretor para o contrato de compra e venda.
    Mesmo login da Avaliação (e-mail + código; o aparelho fica conectado). Rascunho salvo sozinho.
    Ao enviar, os dados vão para a mesma planilha do formulário antigo e a rotina gera o contrato pelo modelo vigente do Jurídico.
    O PDF vai primeiro para a gestão (Brenno e Andréia), que libera para o corretor ou pede ajuste. */
@@ -83,7 +83,9 @@ var APP=$("#app"), K=null, EU=null, S={aba:"meus",id:null,tipo:null,d:{},nv:1,nc
 /* ---------- campos (iguais ao formulário "Briefing de contrato de compra e venda") ---------- */
 var IMOVEL=[["ID do imóvel no iList","O código do anúncio, ex.: 880391012-149.",1],["Endereço completo do imóvel","Quadra, conjunto, lote, bloco, apartamento, cidade.",1],["CEP do imóvel","Formato 00000-000.",1],
  ["Número da matrícula","",1],["Cartório de registro","Ex.: 6º Ofício de Registro de Imóveis do DF.",1],["Inscrição do IPTU","",1],["Matrícula da CAESB","",1],["Unidade consumidora da Neoenergia","",1],
- ["Itens que permanecem no imóvel","Armários, bancada, split, cortinas, luminárias. Se não fica nada, escreva \"nada\".",1,"area"]];
+ ["Itens que permanecem no imóvel","Armários, bancada, split, cortinas, luminárias. Se não fica nada, escreva \"nada\".",1,"area"],
+ ["O imóvel está alugado (tem inquilino morando)?","Se sim, o contrato sai declarando a locação e a obrigação do vendedor de entregar o imóvel desocupado.",1,"sel",["Não","Sim"]],
+ ["Se alugado: quando e como o inquilino desocupa","Ex.: em até 30 dias do pagamento integral; o inquilino já renunciou à preferência por escrito? Se não está alugado, deixe em branco.",0,"area"]];
 var PESSOA=[["nome completo","Exatamente como está no documento.",1],["nacionalidade","",1],["estado civil","Se casado, informe também o regime de bens.",1],["profissão","",1],["data de nascimento","",1,"date"],
  ["RG e órgão emissor","Ex.: 1.234.567 SSP/DF.",1],["CPF","Formato 000.000.000-00. Confira dígito por dígito.",1],["endereço completo","",1],["CEP","Formato 00000-000.",1],["e-mail","",1,"email"],["telefone","",1,"tel"]];
 var PRECO=[["Valor total da venda","Em reais. Ex.: 399.900,00",1],["Valor do sinal","Em reais. Se não houver sinal, escreva 0.",1],["Data limite para o pagamento do sinal","Se não houver sinal, repita a data de hoje.",0,"date"]];
