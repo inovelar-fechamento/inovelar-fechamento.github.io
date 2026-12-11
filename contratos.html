@@ -200,7 +200,7 @@ function blocoDocs(papel,txt){return '<div class="docs" data-papel="'+esc(papel)
 function pessoa(tipo,n){var pap=tipo+" "+n;
   return '<div class="card sec" data-pes="'+pap+'"><h2>'+pap+(n>1?' <button class="btn red" data-rm="'+tipo+'" style="padding:6px 10px;font-size:13px">Remover</button>':'')+'</h2><p class="sub">Exatamente como está no documento.</p>'+
    blocoDocs(pap,"RG ou CNH, comprovante de residência e, se casado(a), a certidão de casamento. Eu preencho o que conseguir ler e marco em amarelo para você conferir.")+
-   PESSOA.map(function(c){return campo(pap+" — "+c[0],c[1],c[2],c[3]);}).join("")+'</div>';}
+   PESSOA.map(function(c){return campo(pap+" — "+c[0],c[1],c[2],c[3],c[4]);}).join("")+'</div>';}
 function abrirForm(id,tipo,d,doLocal){
   S.id=id;S.tipo=tipo;S.d=d||{};S.ia=S.d.__ia||{};delete S.d.__ia;S.sujo=false;
   S.nv=S.d["Existe um terceiro vendedor?"]==="Sim"?3:S.d["Existe um segundo vendedor?"]==="Sim"?2:1;
@@ -217,12 +217,12 @@ function desenhaForm(){
   if(t==="cessao")h+='<div class="aviso">Use quando o imóvel <b>não está registrado no nome do vendedor</b> e ele tem só os direitos (concessão, inventário, procuração). Envie no quadro do imóvel a certidão de ônus e todos os documentos da cadeia. Modelo novo do Jurídico: o contrato passa pela conferência da gestão antes de ser liberado.</div>';
   if(t==="parc")h+='<div class="aviso">O modelo do parcelado direto ainda depende de decisão da gestão sobre a garantia do saldo. Pode preencher e enviar: o Brenno decide e o contrato sai depois.</div>';
   h+='<div class="card sec"><h2>Você</h2>'+campo("Seu nome completo","",1)+campo("Seu CRECI","",1)+'</div>';
-  h+='<div class="card sec"><h2>O imóvel</h2><p class="sub">Os dados do cadastro e das contas. Sem eles o contrato sai com lacuna.</p>'+blocoDocs("Imóvel","matrícula, carnê do IPTU, conta da CAESB e da Neoenergia"+(t==="cessao"?" — e os documentos da cadeia (concessão, inventário, procuração, substabelecimento).":"."))+IMOVEL.map(function(c){return campo(c[0],c[1],c[2],c[3]);}).join("")+'</div>';
+  h+='<div class="card sec"><h2>O imóvel</h2><p class="sub">Os dados do cadastro e das contas. Sem eles o contrato sai com lacuna.</p>'+blocoDocs("Imóvel","matrícula, carnê do IPTU, conta da CAESB e da Neoenergia"+(t==="cessao"?" — e os documentos da cadeia (concessão, inventário, procuração, substabelecimento).":"."))+IMOVEL.map(function(c){return campo(c[0],c[1],c[2],c[3],c[4]);}).join("")+'</div>';
   for(var i=1;i<=S.nv;i++)h+=pessoa("Vendedor",i);
   if(S.nv<3)h+='<div class="row"><button class="btn sec2" data-add="Vendedor">+ Adicionar '+(S.nv===1?"segundo":"terceiro")+' vendedor</button></div>';
   for(i=1;i<=S.nc;i++)h+=pessoa("Comprador",i);
   if(S.nc<3)h+='<div class="row"><button class="btn sec2" data-add="Comprador">+ Adicionar '+(S.nc===1?"segundo":"terceiro")+' comprador</button></div>';
-  h+='<div class="card sec"><h2>O preço</h2>'+PRECO.map(function(c){return campo(c[0],c[1],c[2],c[3]);}).join("")+'</div>';
+  h+='<div class="card sec"><h2>O preço</h2>'+PRECO.map(function(c){return campo(c[0],c[1],c[2],c[3],c[4]);}).join("")+'</div>';
   h+='<div class="card sec"><h2>'+esc(TIPOS[t][0])+'</h2>'+pag.map(function(c){return campo(c[0],c[1],c[2],c[3],c[4]);}).join("")+'</div>';
   h+='<div class="card sec"><h2>Comissão e condições</h2>'+COM.map(function(c){return campo(c[0],c[1],c[2],c[3],c[4]);}).join("")+'</div>';
   h+='<div class="card"><b>Antes de enviar</b><p class="sub" style="margin:6px 0 0">Confira os campos em amarelo (lidos dos documentos). Ao enviar, o contrato é montado e vai primeiro para o Brenno e a Andréia conferirem; o PDF chega para você quando eles liberarem.</p><div class="row"><button class="btn verde" id="env" style="width:100%">Enviar para montar o contrato</button></div></div>';
